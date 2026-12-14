@@ -1,0 +1,3 @@
+AZ n=18 k=28 rcl=1 konstrukcje=1 ewaluacje=1594 czas=0.01s
+  najlepsze E=1.073212  srednie E=1.073212  grafy calkowite (zapisy)=0  1. trafienie=-1.00s
+  najlepszy graf: QsaeEAO_s?O?oCO?G?CO?_AA?C?

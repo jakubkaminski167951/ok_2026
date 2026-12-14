@@ -1,0 +1,12 @@
+Znaleziono 7 klas izomorfizmu (integral_18_28_wszystkie7.g6).
+Do koncowego zbioru (integral_18_28.g6) wybrano 5 grafow: nr 1-5 ponizej
+(oba algorytmy, wszystkie 3 wystepujace widma). Grafy 6 i 7 sa poprawne, ale nie weszly do zbioru.
+
+Nr  graph6 (postac kanoniczna labelg)   znaleziony w przebiegu         w zbiorze koncowym
+1   Q??GC@?????k???E_BXCcCacHd_         SA seed 2026005                tak
+2   Q?????????_B?EGHAC[U?PoCKeW         VNS seed 2026001, 2026005      tak
+3   Q???@?????AAAGAA?F?KF@pROwW         VNS seed 2026002               tak
+4   Q?????O@?C@??H?ECGIAC?NM]BG         VNS seed 2026003               tak
+5   Q??????????K?W?E?B?BoN`NMBO         VNS seed 2026004               tak
+6   Q??????????H?K?Q?E?BoN_^EF_         VNS seed 2026004               nie
+7   Q?????????_B?EAP?g[d?WgCKeW         VNS seed 2026005               nie

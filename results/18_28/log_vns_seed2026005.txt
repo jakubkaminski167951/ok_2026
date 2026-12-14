@@ -1,0 +1,37 @@
+=== Uruchomienie: VNS | n=18, k=28 | watki=8 | czas=60s ===
+[VNS t=5.0s] ewal=3187946 | restarty=8 | min_E=0.126024 | znalezione=0
+[ZNALEZIONO][VNS][8.25s] Q?A??A??]oO@??@SOQDO[__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][8.27s] Q?A?C??CUOO@?ADCOQD@[__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][8.28s] Q?A?C??DEOO@?ACSOQD@[__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][8.28s] QCA????@UOO@?ACSOQD@[__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][8.33s] QCA????@UOO@?ACSOQF@W__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][8.42s] Q?A?C???UXO??CCSOQF@W__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.53s] Q?_?CA?@UO?@?ACSOQF@W__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.53s] Q?_?CA?@Uo?@???SoQF@W__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.54s] Q?_?CA?CUW?@???SoQF@W__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.55s] Q?_?CA?CUW?@???SoQDHW__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.55s] QO_?C??CUW?@???SoQDHW__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[VNS t=10.0s] ewal=6407271 | restarty=8 | min_E=0.000000 | znalezione=11
+[ZNALEZIONO][VNS][10.95s] QcA????CUO?@?A@SOON@S_c?A?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][10.96s] Q_A?C??CUO?@?ADCOON@S_c?A?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][10.96s] Qc??C??@UO?@?ADCOON@S_c?A?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][12.11s] QCA????@U`O??A?TOQFoO__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][12.11s] QC??C??@U`O??A@DOQFoO__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][12.11s] QC??C??@V`O???@DOQEoS__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][13.14s] QcA????@U@?@?ACSOQFOW__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][13.19s] QcA????@V@???ACSOQFOW__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[VNS t=15.1s] ewal=9605375 | restarty=9 | min_E=0.000000 | znalezione=19
+[ZNALEZIONO][VNS][15.42s] QC??C??AV?O@?AECOQEHW__OA?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[VNS t=20.1s] ewal=12788568 | restarty=12 | min_E=0.000000 | znalezione=20
+[VNS t=25.1s] ewal=15957302 | restarty=14 | min_E=0.000000 | znalezione=20
+[VNS t=30.1s] ewal=19133282 | restarty=15 | min_E=0.000000 | znalezione=20
+[VNS t=35.1s] ewal=22344377 | restarty=18 | min_E=0.000000 | znalezione=20
+[VNS t=40.1s] ewal=25611065 | restarty=20 | min_E=0.000000 | znalezione=20
+[VNS t=45.2s] ewal=28896236 | restarty=23 | min_E=0.000000 | znalezione=20
+[VNS t=50.2s] ewal=32121694 | restarty=25 | min_E=0.000000 | znalezione=20
+[VNS t=55.2s] ewal=35356942 | restarty=26 | min_E=0.000000 | znalezione=20
+[VNS t=60.2s] ewal=38590984 | restarty=28 | min_E=0.000000 | znalezione=20
+
+[PODSUMOWANIE VNS] czas=60.21s | ewaluacje=38591523 | restarty=28 | akceptacje=41579 | min_E=0.00000000 | unikalne_g6=20 | unikalne_widma=1
+  Najlepszy graph6: QCA????@UOO@?ACSOQF@W__OA?g
+  Widmo: [4.00000, 3.00000, 2.00000, 1.00000, 1.00000, 1.00000, 0.00000, 0.00000, 0.00000, -0.00000, -0.00000, -1.00000, -1.00000, -1.00000, -2.00000, -2.00000, -2.00000, -3.00000]

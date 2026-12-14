@@ -1,0 +1,6 @@
+geng: 3 spojne grafy calkowite (10,20)
+sa: znalezione klasy izomorfizmu 2 / 3
+vns: znalezione klasy izomorfizmu 2 / 3
+Weryfikator Pythona na grafach negatywnych (oczekiwane: BLAD):
+  odrzucone poprawnie: 4 z 4
+[OK] testy zaliczone

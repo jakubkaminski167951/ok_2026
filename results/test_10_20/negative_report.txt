@@ -1,0 +1,41 @@
+Kandydaci (zapisy graph6 z SA i VNS, roznie etykietowane): 4
+Klasy izomorfizmu (rozne postacie kanoniczne labelg): 4
+Usuniete duplikaty izomorficzne: 0
+
+[1] I~{?GKF@w   BLAD
+    n=10, k=20, spojny=False, petle=False
+    widmo: [4^2, -1^8]
+    ciag stopni: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+    trojkaty=20, srednica=-1, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4)^2 * (x + 1)^8
+    liczba zapisow w tej klasie: 1 (np. I~{?GKF@w)
+
+[2] IoCOOGaOO   BLAD
+    n=10, k=10, spojny=True, petle=False
+    widmo: [2, -2]
+    ciag stopni: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+    trojkaty=0, srednica=5, dwudzielny=True
+    certyfikat wielomianu=False, certyfikat rzedow=False, slady=False, zgodnosc z oryginalem=True
+    chi(x) = [1, 0, -10, 0, 35, 0, -50, 0, 25, 0, -4]
+    liczba zapisow w tej klasie: 1 (np. IhCGGC@_G)
+
+[3] C~   BLAD
+    n=4, k=6, spojny=True, petle=False
+    widmo: [3, -1^3]
+    ciag stopni: [3, 3, 3, 3]
+    trojkaty=4, srednica=1, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 3) * (x + 1)^3
+    liczba zapisow w tej klasie: 1 (np. C~)
+
+[4] I????^~~w   BLAD
+    n=10, k=20, spojny=True, petle=False
+    widmo: [0^5, -1]
+    ciag stopni: [9, 9, 5, 3, 3, 3, 2, 2, 2, 2]
+    trojkaty=14, srednica=2, dwudzielny=False
+    certyfikat wielomianu=False, certyfikat rzedow=False, slady=False, zgodnosc z oryginalem=True
+    chi(x) = [1, 0, -20, -28, 15, 24, 0, 0, 0, 0, 0]
+    liczba zapisow w tej klasie: 1 (np. I???FB~~w)
+
+WYNIK: 0 nieizomorficznych spojnych grafow calkowitych (n=10, k=20), wszystkie poprawne: False

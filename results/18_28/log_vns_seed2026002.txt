@@ -1,0 +1,20 @@
+=== Uruchomienie: VNS | n=18, k=28 | watki=8 | czas=60s ===
+[VNS t=5.0s] ewal=3222789 | restarty=8 | min_E=0.368731 | znalezione=0
+[VNS t=10.0s] ewal=6398902 | restarty=8 | min_E=0.126024 | znalezione=0
+[VNS t=15.1s] ewal=9541608 | restarty=8 | min_E=0.126024 | znalezione=0
+[ZNALEZIONO][VNS][18.91s] Q?G?_B?_C??E_`CC[gKMI_?B???  widmo=[4,2,2,1,1,1,1,0,0,0,0,-1,-1,-1,-1,-2,-2,-4]
+[ZNALEZIONO][VNS][19.03s] Q?_?_A?o@??E_`CG[gKMI_?B???  widmo=[4,2,2,1,1,1,1,0,0,0,0,-1,-1,-1,-1,-2,-2,-4]
+[ZNALEZIONO][VNS][20.07s] Q?G?_B?_c??E_@C?{gKMI_?B???  widmo=[4,2,2,1,1,1,1,0,0,0,0,-1,-1,-1,-1,-2,-2,-4]
+[VNS t=20.1s] ewal=12686444 | restarty=11 | min_E=0.000000 | znalezione=3
+[VNS t=25.1s] ewal=15857621 | restarty=13 | min_E=0.000000 | znalezione=3
+[VNS t=30.1s] ewal=19020641 | restarty=15 | min_E=0.000000 | znalezione=3
+[VNS t=35.1s] ewal=22191221 | restarty=15 | min_E=0.000000 | znalezione=3
+[VNS t=40.1s] ewal=25301960 | restarty=15 | min_E=0.000000 | znalezione=3
+[VNS t=45.2s] ewal=28450871 | restarty=20 | min_E=0.000000 | znalezione=3
+[VNS t=50.2s] ewal=31606588 | restarty=21 | min_E=0.000000 | znalezione=3
+[VNS t=55.2s] ewal=34800082 | restarty=22 | min_E=0.000000 | znalezione=3
+[VNS t=60.2s] ewal=37973536 | restarty=23 | min_E=0.000000 | znalezione=3
+
+[PODSUMOWANIE VNS] czas=60.23s | ewaluacje=37974230 | restarty=23 | akceptacje=40067 | min_E=0.00000000 | unikalne_g6=3 | unikalne_widma=1
+  Najlepszy graph6: Q?G?_B?_c??E_@C?{gKMI_?B???
+  Widmo: [4.00000, 2.00000, 2.00000, 1.00000, 1.00000, 1.00000, 1.00000, 0.00000, -0.00000, -0.00000, -0.00000, -1.00000, -1.00000, -1.00000, -1.00000, -2.00000, -2.00000, -4.00000]

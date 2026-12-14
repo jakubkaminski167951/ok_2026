@@ -1,0 +1,32 @@
+Kandydaci (zapisy graph6 z SA i VNS, roznie etykietowane): 3
+Klasy izomorfizmu (rozne postacie kanoniczne labelg): 3
+Usuniete duplikaty izomorficzne: 0
+
+[1] I???w}vZw   OK
+    n=10, k=20, spojny=True, petle=False
+    widmo: [5, 1^2, 0^3, -1, -2^3]
+    ciag stopni: [7, 7, 6, 6, 4, 3, 3, 2, 1, 1]
+    trojkaty=17, srednica=3, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 5) * (x - 1)^2 * x^3 * (x + 1) * (x + 2)^3
+    liczba zapisow w tej klasie: 1 (np. I??FFFZlw)
+
+[2] I??GW]~^o   OK
+    n=10, k=20, spojny=True, petle=False
+    widmo: [5, 1^2, 0^2, -1^4, -3]
+    ciag stopni: [7, 7, 5, 5, 5, 5, 2, 2, 1, 1]
+    trojkaty=16, srednica=4, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 5) * (x - 1)^2 * x^2 * (x + 1)^4 * (x + 3)
+    liczba zapisow w tej klasie: 1 (np. I?ACKNvzo)
+
+[3] Is_BjX[N?   OK
+    n=10, k=20, spojny=True, petle=False
+    widmo: [4, 1^4, -1^4, -4]
+    ciag stopni: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+    trojkaty=0, srednica=3, dwudzielny=True
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 1)^4 * (x + 1)^4 * (x + 4)
+    liczba zapisow w tej klasie: 1 (np. I?BvUqw]?)
+
+WYNIK: 3 nieizomorficznych spojnych grafow calkowitych (n=10, k=20), wszystkie poprawne: True

@@ -1,0 +1,17 @@
+=== Uruchomienie: SA | n=18, k=28 | watki=8 | czas=60s ===
+[SA t=5.0s] ewal=3206151 | restarty=20 | min_E=0.333090 | znalezione=0
+[SA t=10.0s] ewal=6383283 | restarty=33 | min_E=0.333090 | znalezione=0
+[SA t=15.0s] ewal=9449308 | restarty=46 | min_E=0.333090 | znalezione=0
+[SA t=20.1s] ewal=12548418 | restarty=59 | min_E=0.282799 | znalezione=0
+[SA t=25.1s] ewal=15635362 | restarty=72 | min_E=0.282799 | znalezione=0
+[SA t=30.1s] ewal=18766100 | restarty=82 | min_E=0.282799 | znalezione=0
+[SA t=35.1s] ewal=21959921 | restarty=97 | min_E=0.282799 | znalezione=0
+[SA t=40.1s] ewal=25153894 | restarty=111 | min_E=0.282799 | znalezione=0
+[SA t=45.1s] ewal=28403094 | restarty=130 | min_E=0.282799 | znalezione=0
+[SA t=50.2s] ewal=31631316 | restarty=145 | min_E=0.282799 | znalezione=0
+[SA t=55.2s] ewal=34808664 | restarty=158 | min_E=0.282799 | znalezione=0
+[SA t=60.2s] ewal=37957433 | restarty=173 | min_E=0.282799 | znalezione=0
+
+[PODSUMOWANIE SA] czas=60.19s | ewaluacje=37957599 | restarty=173 | akceptacje=223121 | min_E=0.28279937 | unikalne_g6=0 | unikalne_widma=0
+  Najlepszy graph6: Q?o???GXD?`???gC@A??QSsCdA_
+  Widmo: [4.00543, 2.02521, 2.00000, 2.00000, 0.92713, 0.00000, 0.00000, 0.00000, 0.00000, -0.00000, -0.00000, -0.00000, -0.00000, -0.94049, -2.00000, -2.00000, -2.94875, -3.06853]

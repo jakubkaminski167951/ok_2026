@@ -1,0 +1,11 @@
+pickg -cc1 -n18 -e28 (1 skladowa spojna, n=18, k=28): 5 / 5
+countg --cne:
+          5 graphs : connectivity=1; n=18; e=28
+ 5 graphs altogether; cpu=0.00 sec
+shortg (unikalne klasy izomorfizmu): 5
+sito_integral (C++, Bareiss __int128):
+Q??GC@?????k???E_BXCcCacHd_	[4, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -2, -3]
+Q?????????_B?EGHAC[U?PoCKeW	[4, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -2, -3]
+Q???@?????AAAGAA?F?KF@pROwW	[4, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -2, -2, -4]
+Q?????O@?C@??H?ECGIAC?NM]BG	[4, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -2, -2, -4]
+Q??????????K?W?E?B?BoN`NMBO	[4, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -2, -2, -4]

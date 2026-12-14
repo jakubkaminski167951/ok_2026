@@ -1,0 +1,4 @@
+# pliki tymczasowe
+*.o
+*.tmp
+__pycache__/

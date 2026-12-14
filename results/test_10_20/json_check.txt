@@ -1,0 +1,13 @@
+[1] K4 (graf pelny): n=4, k=6, spojny calkowity, widmo [3, -1^3]  -> zgodne z oczekiwanym
+[2] C4 (cykl): n=4, k=4, spojny calkowity, widmo [2, 0^2, -2]  -> zgodne z oczekiwanym
+[3] C5 (cykl, widmo niecalkowite): n=5, k=5, niecalkowity  -> zgodne z oczekiwanym
+[4] P3 (sciezka, widmo +-sqrt(2), 0): n=3, k=2, niecalkowity  -> zgodne z oczekiwanym
+[5] gwiazda K1,4: n=5, k=4, spojny calkowity, widmo [2, 0^3, -2]  -> zgodne z oczekiwanym
+[6] K3,3 (pelny dwudzielny): n=6, k=9, spojny calkowity, widmo [3, 0^4, -3]  -> zgodne z oczekiwanym
+[7] 2K3 (dwa trojkaty: widmo calkowite, ale graf niespojny): n=6, k=6, niespojny, widmo [2^2, -1^4]  -> zgodne z oczekiwanym
+[8] graf Petersena: n=10, k=15, spojny calkowity, widmo [3, 1^5, -2^4]  -> zgodne z oczekiwanym
+[9] graf calkowity (10, 20) z pelnego przegladu geng: n=10, k=20, spojny calkowity, widmo [5, 1^2, 0^3, -1, -2^3]  -> zgodne z oczekiwanym
+[10] losowy graf (10, 20) z generatora, seed 7: n=10, k=20, niecalkowity  -> zgodne z oczekiwanym
+[11] losowy graf (18, 28) z generatora, seed 7: n=18, k=28, niecalkowity  -> zgodne z oczekiwanym
+[12] graf 5 z raportu (18, 28): n=18, k=28, spojny calkowity, widmo [4, 2^3, 0^10, -2^3, -4]  -> zgodne z oczekiwanym
+Instancji: 12, niezgodnych: 0

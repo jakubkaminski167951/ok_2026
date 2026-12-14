@@ -1,0 +1,50 @@
+Kandydaci (zapisy graph6 z SA i VNS, roznie etykietowane): 5
+Klasy izomorfizmu (rozne postacie kanoniczne labelg): 5
+Usuniete duplikaty izomorficzne: 0
+
+[1] Q??GC@?????k???E_BXCcCacHd_   OK
+    n=18, k=28, spojny=True, petle=False
+    widmo: [4, 3, 2, 1^3, 0^5, -1^3, -2^3, -3]
+    ciag stopni: [6, 5, 5, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1]
+    trojkaty=8, srednica=6, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 3) * (x - 2) * (x - 1)^3 * x^5 * (x + 1)^3 * (x + 2)^3 * (x + 3)
+    liczba zapisow w tej klasie: 1 (np. Q??GC@?????k???E_BXCcCacHd_)
+
+[2] Q?????????_B?EGHAC[U?PoCKeW   OK
+    n=18, k=28, spojny=True, petle=False
+    widmo: [4, 3, 2, 1^3, 0^5, -1^3, -2^3, -3]
+    ciag stopni: [7, 6, 6, 4, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1]
+    trojkaty=8, srednica=5, dwudzielny=False
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 3) * (x - 2) * (x - 1)^3 * x^5 * (x + 1)^3 * (x + 2)^3 * (x + 3)
+    liczba zapisow w tej klasie: 1 (np. Q?????????_B?EGHAC[U?PoCKeW)
+
+[3] Q???@?????AAAGAA?F?KF@pROwW   OK
+    n=18, k=28, spojny=True, petle=False
+    widmo: [4, 2^2, 1^4, 0^4, -1^4, -2^2, -4]
+    ciag stopni: [8, 6, 6, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1]
+    trojkaty=0, srednica=5, dwudzielny=True
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 2)^2 * (x - 1)^4 * x^4 * (x + 1)^4 * (x + 2)^2 * (x + 4)
+    liczba zapisow w tej klasie: 1 (np. Q???@?????AAAGAA?F?KF@pROwW)
+
+[4] Q?????O@?C@??H?ECGIAC?NM]BG   OK
+    n=18, k=28, spojny=True, petle=False
+    widmo: [4, 2^2, 1^4, 0^4, -1^4, -2^2, -4]
+    ciag stopni: [8, 7, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1]
+    trojkaty=0, srednica=4, dwudzielny=True
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 2)^2 * (x - 1)^4 * x^4 * (x + 1)^4 * (x + 2)^2 * (x + 4)
+    liczba zapisow w tej klasie: 1 (np. Q?????O@?C@??H?ECGIAC?NM]BG)
+
+[5] Q??????????K?W?E?B?BoN`NMBO   OK
+    n=18, k=28, spojny=True, petle=False
+    widmo: [4, 2^3, 0^10, -2^3, -4]
+    ciag stopni: [8, 8, 6, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1]
+    trojkaty=0, srednica=4, dwudzielny=True
+    certyfikat wielomianu=True, certyfikat rzedow=True, slady=True, zgodnosc z oryginalem=True
+    chi(x) = (x - 4) * (x - 2)^3 * x^10 * (x + 2)^3 * (x + 4)
+    liczba zapisow w tej klasie: 1 (np. Q??????????K?W?E?B?BoN`NMBO)
+
+WYNIK: 5 nieizomorficznych spojnych grafow calkowitych (n=18, k=28), wszystkie poprawne: True

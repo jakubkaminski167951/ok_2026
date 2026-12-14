@@ -1,0 +1,3 @@
+AZU n=18 k=28 rcl=3 konstrukcje=3851 ewaluacje=6138494 czas=60.01s
+  najlepsze E=0.361027  srednie E=1.214927  grafy calkowite (zapisy)=0  1. trafienie=-1.00s
+  najlepszy graf: QE?O_gP??aFDC?CLADO?GC??OC?

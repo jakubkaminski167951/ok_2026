@@ -1,0 +1,30 @@
+=== Uruchomienie: VNS | n=18, k=28 | watki=8 | czas=60s ===
+[VNS t=5.0s] ewal=3165019 | restarty=8 | min_E=0.202623 | znalezione=0
+[ZNALEZIONO][VNS][5.78s] QIW@@P??HO@?Q??KAcB??OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][5.78s] QIW@@P??HO@?W??KAcAO?OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][5.79s] QIW@B@??HO@?I??KAcAO?OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][5.84s] QIWB@@??HO@?I??KAcAO?OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][5.88s] QIWAP@??HO@?I??KA_B??OCYO__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][5.97s] QIWh?@??HOK?A??KQCAO?OCOP?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][7.08s] QIWB?P??HOC?I??KAcAO?OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][9.46s] QIW@OP??HOK?Q??KAc@??OCQO?g  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[VNS t=10.0s] ewal=6359883 | restarty=8 | min_E=0.000000 | znalezione=8
+[ZNALEZIONO][VNS][10.64s] QIW@QP??H?D?W??KA_?O?OCYO__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][10.65s] QIW@QP??H?D?W??KQ??O?OCWS__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][11.94s] QIWJ@P??HOC????KA?QO?OCYO__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][11.95s] QIWJAP??HOC????KA?PO?OCYO__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[ZNALEZIONO][VNS][11.95s] QIXJ?P??HOC????KA?PO?OCYO__  widmo=[4,3,2,1,1,1,0,0,0,0,0,-1,-1,-1,-2,-2,-2,-3]
+[VNS t=15.1s] ewal=9538947 | restarty=9 | min_E=0.000000 | znalezione=13
+[VNS t=20.1s] ewal=12716238 | restarty=11 | min_E=0.000000 | znalezione=13
+[VNS t=25.1s] ewal=15865062 | restarty=14 | min_E=0.000000 | znalezione=13
+[VNS t=30.1s] ewal=19059370 | restarty=16 | min_E=0.000000 | znalezione=13
+[VNS t=35.1s] ewal=22298036 | restarty=18 | min_E=0.000000 | znalezione=13
+[VNS t=40.1s] ewal=25582466 | restarty=21 | min_E=0.000000 | znalezione=13
+[VNS t=45.2s] ewal=28835979 | restarty=23 | min_E=0.000000 | znalezione=13
+[VNS t=50.2s] ewal=32079908 | restarty=25 | min_E=0.000000 | znalezione=13
+[VNS t=55.2s] ewal=35334990 | restarty=29 | min_E=0.000000 | znalezione=13
+[VNS t=60.2s] ewal=38581087 | restarty=31 | min_E=0.000000 | znalezione=13
+
+[PODSUMOWANIE VNS] czas=60.22s | ewaluacje=38581575 | restarty=31 | akceptacje=41725 | min_E=0.00000000 | unikalne_g6=13 | unikalne_widma=1
+  Najlepszy graph6: QIWB?P??HOC?I??KAcAO?OCQO?g
+  Widmo: [4.00000, 3.00000, 2.00000, 1.00000, 1.00000, 1.00000, 0.00000, 0.00000, 0.00000, -0.00000, -0.00000, -1.00000, -1.00000, -1.00000, -2.00000, -2.00000, -2.00000, -3.00000]

@@ -1,0 +1,258 @@
+====== Poszukiwanie spójnych grafów całkowitych n=18, k=28 ======
+
+^ Etap prac ^ Status ^ Uwagi ^
+| Temat, model matematyczny, literatura | zrobione | sekcje 2 i 11 |
+| Dane testowe JSON i generator danych | zrobione | ''data/instancje_testowe.json'', ''bin/generator'' |
+| Pełny przegląd dla małych n | zrobione | ''bin/brute_force'' |
+| Algorytm zachłanny (AZ) i zachłanny ulosowiony (AZU) | zrobione | ''bin/greedy'' |
+| Metaheurystyki SA i VNS | zrobione | ''bin/metaheuristics'' |
+| Eksperymenty i testy | zrobione | 5 przebiegów po 60 s na algorytm, ''make test'' |
+| Sprawozdanie | gotowe do oceny | |
+
+**Przedmiot:** Optymalizacja kombinatoryczna\\
+**Projekt:** indywidualny\\
+**Parametry zadania:** n = 18 wierzchołków, k = 28 krawędzi\\
+**Język:** C++20 (g++ ''-O3''), skrypty pomocnicze w Pythonie, nauty do porównań
+
+===== 1. Opis problemu =====
+
+**Słowa kluczowe:** grafy całkowite, widmo grafu, algorytm zachłanny, symulowane wyżarzanie, VNS.
+
+Graf całkowity to graf, w którym wszystkie wartości własne macierzy sąsiedztwa (czyli jego widmo) są liczbami całkowitymi. Szukam spójnych grafów prostych z 18 wierzchołkami i 28 krawędziami, które to spełniają, i chcę znaleźć jak najwięcej różnych (nieizomorficznych).
+
+Wszystkich grafów (18, 28) jest C(153, 28) ≈ 3,5 · 10<sup>30</sup>, więc nie da się ich po prostu przejrzeć. Pełny przegląd robię tylko dla małych grafów, a dla (18, 28) używam algorytmu zachłannego i metaheurystyk.
+
+^ Punkt wymagań ^ Gdzie w projekcie ^
+| 1. Temat, model, literatura | sekcja 2, sekcja 11 |
+| 2. Dane testowe JSON | ''data/instancje_testowe.json'' (sekcja 5) |
+| 3. Generator danych | ''bin/generator'' (sekcja 5) |
+| 4. Zachłanny i zachłanny ulosowiony | ''bin/greedy'' (sekcja 7) |
+| 5. Pełny przegląd | ''bin/brute_force'' (sekcja 6) |
+| 6. Metaheurystyka | SA i VNS, ''bin/metaheuristics'' (sekcja 8) |
+| 7. Ocena jakości i testy | sekcje 9 i 10 |
+
+===== 2. Oznaczenia i model matematyczny =====
+
+  * G = (V, E) – graf prosty nieskierowany, n = |V| = 18, k = |E| = 28,
+  * A(G) – macierz sąsiedztwa grafu,
+  * λ<sub>1</sub> ≥ λ<sub>2</sub> ≥ … ≥ λ<sub>n</sub> – wartości własne A(G), czyli widmo grafu,
+  * T – liczba trójkątów w grafie.
+
+Żeby dało się użyć algorytmów optymalizacyjnych, potrzebowałem funkcji, która mówi, jak „daleko” graf jest od całkowitego. Szukam spójnego grafu z dokładnie 28 krawędziami, który minimalizuje
+
+E(G) = Σ<sub>i=1..n</sub> | λ<sub>i</sub> - round(λ<sub>i</sub>) | → min
+
+Graf jest całkowity dokładnie wtedy, gdy E(G) = 0. W algorytmach używam trochę zmienionej wersji F(G) = E(G) + 0,15 · Σ √|λ<sub>i</sub> - round(λ<sub>i</sub>)|, bo pierwiastek mocniej „ciągnie” pojedyncze wartości własne do liczb całkowitych.
+
+Kilka rzeczy, które od razu wynikają z teorii i pomagają sprawdzić wyniki:
+  * Σ λ<sub>i</sub> = 0 oraz Σ λ<sub>i</sub><sup>2</sup> = 2k = 56,
+  * średni stopień to 56/18 ≈ 3,11, a nie liczba całkowita, więc graf nie może być regularny,
+  * λ<sub>1</sub> ≥ 3,11, a skoro ma być całkowita, to λ<sub>1</sub> ≥ 4,
+  * graf jest dwudzielny dokładnie wtedy, gdy widmo jest symetryczne względem zera.
+
+===== 3. Znalezione grafy całkowite =====
+
+W 10 przebiegach metaheurystyk znalazłem **7** różnych spójnych grafów całkowitych (18, 28). Do raportu wybrałem **5** z nich: z obu metaheurystyk i ze wszystkimi trzema widmami, jakie wyszły. Zapisy graph6 są w postaci kanonicznej (''labelg''), a plik z nimi to ''results/18_28/integral_18_28.g6''.
+
+^ Nr ^ graph6 ^ Widmo ^ Ciąg stopni ^ Dwudzielny ^ Algorytm ^
+| 1 | ''%%Q??GC@?????k???E_BXCcCacHd_%%'' | 4, 3, 2, 1<sup>3</sup>, 0<sup>5</sup>, -1<sup>3</sup>, -2<sup>3</sup>, -3 | 6,5,5,5,5,4,4,3,3,3,3,2,2,2,1,1,1,1 | nie | SA |
+| 2 | ''%%Q?????????_B?EGHAC[U?PoCKeW%%'' | 4, 3, 2, 1<sup>3</sup>, 0<sup>5</sup>, -1<sup>3</sup>, -2<sup>3</sup>, -3 | 7,6,6,4,4,4,4,3,3,3,2,2,2,2,1,1,1,1 | nie | VNS |
+| 3 | ''%%Q???@?????AAAGAA?F?KF@pROwW%%'' | 4, 2<sup>2</sup>, 1<sup>4</sup>, 0<sup>4</sup>, -1<sup>4</sup>, -2<sup>2</sup>, -4 | 8,6,6,4,4,3,3,3,3,3,2,2,2,2,2,1,1,1 | tak | VNS |
+| 4 | ''%%Q?????O@?C@??H?ECGIAC?NM]BG%%'' | 4, 2<sup>2</sup>, 1<sup>4</sup>, 0<sup>4</sup>, -1<sup>4</sup>, -2<sup>2</sup>, -4 | 8,7,4,4,4,4,3,3,3,3,2,2,2,2,2,1,1,1 | tak | VNS |
+| 5 | ''%%Q??????????K?W?E?B?BoN`NMBO%%'' | 4, 2<sup>3</sup>, 0<sup>10</sup>, -2<sup>3</sup>, -4 | 8,8,6,3,3,3,3,3,3,3,3,2,2,2,1,1,1,1 | tak | VNS |
+
+Zapis a<sup>m</sup> oznacza wartość własną a powtórzoną m razy. Wszystkie grafy mają λ<sub>1</sub> = 4, czyli tyle, ile minimalnie pozwala teoria. Grafy 1 i 2 (oraz 3 i 4) mają to samo widmo, ale nie są izomorficzne, bo mają różne ciągi stopni.
+
+==== Rysunki ====
+
+Rysunki zrobiłem skryptem ''python/draw_graphs.py''. W grafach dwudzielnych kolory pokazują dwie klasy wierzchołków, a w grafach 1 i 2 na czerwono są krawędzie należące do trójkątów.
+
+| {{graf_18_28_1.png?400}} | {{graf_18_28_2.png?400}} |
+| Graf 1 (SA) | Graf 2 (VNS) |
+| {{graf_18_28_3.png?400}} | {{graf_18_28_4.png?400}} |
+| Graf 3 (VNS) | Graf 4 (VNS) |
+| {{graf_18_28_5.png?400}} | |
+| Graf 5 (VNS) | |
+
+==== Wyniki w formacie JSON ====
+
+<code json>
+{
+  "n": 18,
+  "k": 28,
+  "grafy": [
+    {"nr": 1, "graph6": "Q??GC@?????k???E_BXCcCacHd_", "algorytm": "SA",
+     "widmo": [4, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -2, -3], "dwudzielny": false},
+    {"nr": 2, "graph6": "Q?????????_B?EGHAC[U?PoCKeW", "algorytm": "VNS",
+     "widmo": [4, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -2, -3], "dwudzielny": false},
+    {"nr": 3, "graph6": "Q???@?????AAAGAA?F?KF@pROwW", "algorytm": "VNS",
+     "widmo": [4, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -2, -2, -4], "dwudzielny": true},
+    {"nr": 4, "graph6": "Q?????O@?C@??H?ECGIAC?NM]BG", "algorytm": "VNS",
+     "widmo": [4, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -2, -2, -4], "dwudzielny": true},
+    {"nr": 5, "graph6": "Q??????????K?W?E?B?BoN`NMBO", "algorytm": "VNS",
+     "widmo": [4, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -2, -2, -4], "dwudzielny": true}
+  ]
+}
+</code>
+
+===== 4. Spis zaimplementowanych algorytmów =====
+
+^ Lp. ^ Program ^ Co robi ^ Złożoność ^
+| 1 | ''bin/generator'' | losowy spójny graf (n, k): losowe drzewo + losowe dodatkowe krawędzie | O(n<sup>2</sup>) na graf |
+| 2 | ''bin/brute_force'' | pełny przegląd wszystkich grafów (n, k), tylko dla małych n | O(C(n(n-1)/2, k) · n<sup>3</sup>) |
+| 3 | ''bin/greedy %%--rcl 1%%'' | algorytm zachłanny (AZ) | O(n<sup>2</sup> · k · n<sup>3</sup>) |
+| 4 | ''bin/greedy %%--rcl 3%%'' | algorytm zachłanny ulosowiony (AZU) | jak AZ, razy liczba powtórzeń |
+| 5 | ''bin/metaheuristics %%--algo sa%%'' | symulowane wyżarzanie (SA) | O(n<sup>3</sup>) na ruch |
+| 6 | ''bin/metaheuristics %%--algo vns%%'' | przeszukiwanie ze zmiennym sąsiedztwem (VNS) | O(n<sup>3</sup>) na ruch |
+
+Wszystkie programy liczą widmo tą samą funkcją (''evaluate_spectrum''), a O(n<sup>3</sup>) to koszt jednego policzenia widma.
+
+===== 5. Dane testowe i generator =====
+
+Małe instancje przygotowałem ręcznie w ''data/instancje_testowe.json'' (12 grafów). Każda ma listę krawędzi albo zapis graph6 i oczekiwany wynik. Są tam proste przypadki, jak K<sub>4</sub>, C<sub>4</sub>, C<sub>5</sub> czy graf Petersena, ale też podchwytliwy 2K<sub>3</sub>, który ma całkowite widmo, ale nie jest spójny. Skrypt ''python/check_json.py'' sprawdza wszystkie i każda dała wynik zgodny z oczekiwanym.
+
+<code json>
+{"nazwa": "graf Petersena", "n": 10,
+ "krawedzie": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
+               [0, 5], [1, 6], [2, 7], [3, 8], [4, 9],
+               [5, 7], [7, 9], [9, 6], [6, 8], [8, 5]],
+ "oczekiwane_widmo": [3, 1, 1, 1, 1, 1, -2, -2, -2, -2], "oczekiwany_wynik": true}
+</code>
+
+Generator losuje najpierw drzewo rozpinające (z kodu Prüfera), a potem dokłada brakujące krawędzie, więc graf zawsze jest spójny. Wynik zapisuje w JSON albo graph6:
+
+<code bash>
+./bin/generator -n 18 -k 28 --count 5 --seed 2026 -o dane.json
+</code>
+
+===== 6. Pełny przegląd =====
+
+''bin/brute_force'' przechodzi po kolei po wszystkich zbiorach k krawędzi spośród n(n-1)/2 możliwych. Dla każdego grafu sprawdza spójność i liczy widmo. Działa dla n ≤ 9 i służy mi głównie do sprawdzenia, czy reszta programu dobrze liczy.
+
+Dla n = 7 przejrzałem wszystkie k od 6 do 21 (razem ok. 2 mln grafów, kilka sekund) i znalazłem 7 spójnych grafów całkowitych. Dokładnie te same wychodzą z ''geng'' z pakietu nauty. Dla (18, 28) pełny przegląd jest niemożliwy, bo grafów jest ok. 3,5 · 10<sup>30</sup>.
+
+===== 7. Algorytm zachłanny (AZ) i zachłanny ulosowiony (AZU) =====
+
+**Dane wejściowe:** n, k, długość listy RCL, ziarno, limit czasu.\\
+**Wynik:** graf (n, k) z najmniejszym E(G) i lista znalezionych grafów całkowitych.
+
+Kroki:
+  - Zaczynam od jednego wierzchołka i dokładam kolejne. Każdy nowy wierzchołek łączę z tym, przy którym F(G) jest najmniejsze. Tak powstaje drzewo, więc graf od razu jest spójny.
+  - Dokładam brakujące 28 - 17 = 11 krawędzi, za każdym razem tę, po której F(G) jest najmniejsze.
+  - W AZ zawsze biorę najlepszego kandydata, więc wynik jest zawsze ten sam.
+  - W AZU kolejność wierzchołków jest losowa, a krawędź losuję spośród 3 najlepszych (lista RCL). Całość powtarzam do końca limitu czasu i zapamiętuję najlepszy graf.
+
+<code cpp>
+// Wybiera krawedz z listy kandydatow: rcl == 1 -> najlepsza, inaczej losowa z r najlepszych.
+static Cand pick(std::vector<Cand>& c, int rcl, std::mt19937_64& rng) {
+    std::stable_sort(c.begin(), c.end(), [](const Cand& a, const Cand& b) { return a.f < b.f; });
+    int r = std::min<int>(rcl, static_cast<int>(c.size()));
+    if (r <= 1) return c[0];
+    std::uniform_int_distribution<int> d(0, r - 1);
+    return c[d(rng)];
+}
+</code>
+
+===== 8. Metaheurystyki: SA i VNS =====
+
+Obie metaheurystyki zaczynają od losowego spójnego grafu (18, 28) i zmieniają go ruchami, które zachowują liczbę krawędzi:
+  * **1-move** – usuwam jedną krawędź i dodaję jedną, której nie było (80% ruchów),
+  * **2-switch** – {a,b},{c,d} → {a,c},{b,d}, stopnie wierzchołków się nie zmieniają (20% ruchów).
+
+Jeśli po ruchu graf przestaje być spójny, cofam ruch. Oba algorytmy działają na 8 wątkach.
+
+==== SA – symulowane wyżarzanie ====
+
+Parametry: T<sub>0</sub> = 0,18, T<sub>min</sub> = 0,0002, chłodzenie T ← 0,99985 · T po każdym ruchu.
+
+Kroki:
+  - Losuję ruch i liczę, o ile zmieniło się F (ΔF).
+  - Jeśli jest lepiej, przyjmuję ruch. Jeśli gorzej, przyjmuję go z prawdopodobieństwem e<sup>-ΔF / T</sup>.
+  - Zmniejszam temperaturę. Gdy spadnie do T<sub>min</sub>, wracam do najlepszego grafu i grzeję od nowa, a jak długo nic się nie poprawia, losuję nowy graf startowy.
+
+<code cpp>
+double delta = cand_g - cur_g;
+bool accept = (delta <= 0.0) || (u01(rng) < std::exp(-delta / std::max(T, 1e-12)));
+</code>
+
+==== VNS – przeszukiwanie ze zmiennym sąsiedztwem ====
+
+Sąsiedztwo N<sub>k</sub> to grafy, do których dojdę k losowymi ruchami, dla k = 1, …, 8.
+
+Kroki:
+  - Robię „wstrząs”: na kopii najlepszego grafu wykonuję k losowych ruchów.
+  - Na tym grafie robię przeszukiwanie lokalne: biorę najlepszy z 96 losowych ruchów, dopóki coś się poprawia.
+  - Jeśli wynik jest lepszy od najlepszego, przechodzę do niego i wracam do k = 1. Jeśli nie, zwiększam k.
+  - Po 6 pełnych cyklach bez poprawy zaczynam od nowego losowego grafu.
+
+Główna pętla (w skrócie):
+
+<code cpp>
+while (kk <= cfg.vns_kmax) {
+    GraphBit cand = best_G;
+    shake_graph(cand, kk, rng);                             // wstrzas w N_kk
+    SpectrumResult sp = local_descent(cand, evaluate_spectrum(cand), ...);
+    double g = guide_score(sp);
+    if (g < best_g) { best_G = cand; best_g = g; kk = 1; }  // poprawa -> wracam do N_1
+    else ++kk;                                              // brak poprawy -> wieksze sasiedztwo
+}
+</code>
+
+Ciekawa rzecz: kiedy VNS znajdzie graf całkowity, to dalej robi wstrząsy właśnie wokół niego i często trafia na kolejny graf całkowity gdzieś obok. Dlatego znalazł aż 6 różnych grafów.
+
+===== 9. Wyniki eksperymentów =====
+
+Każdy algorytm uruchomiłem 5 razy po 60 s na 8 wątkach (AZ wystarczy raz, bo zawsze daje to samo). Przez „ewaluację” rozumiem jedno policzenie widma.
+
+^ Algorytm ^ Najlepsze E ^ Przebiegi z trafieniem ^ Różne grafy całkowite ^ Ewaluacje na przebieg ^
+| AZ | 1,0732 | 0/1 | 0 | 1594 |
+| AZU (RCL = 3) | 0,3547 | 0/5 | 0 | ok. 47,6 mln |
+| SA | 0 | 1/5 | 1 | ok. 38,6 mln |
+| VNS | 0 | **5/5** | **6** | ok. 38,5 mln |
+
+^ Przebieg (ziarno) ^ AZU: min E ^ SA: min E ^ SA: 1. trafienie [s] ^ VNS: 1. trafienie [s] ^
+| 2026001 | 0,3547 | 0,2828 | — | 5,8 |
+| 2026002 | 0,3547 | 0,1389 | — | 18,9 |
+| 2026003 | 0,3547 | 0,2828 | — | 21,9 |
+| 2026004 | 0,3547 | 0,3331 | — | 30,6 |
+| 2026005 | 0,3547 | **0** | 42,3 | 8,3 |
+
+Wnioski:
+  * Algorytmy zachłanne zbliżają się do celu, ale nigdy nie trafiają, bo raz dodanej krawędzi już nie zmieniają. AZU we wszystkich przebiegach zatrzymał się na tym samym E = 0,3547.
+  * SA trafił tylko raz, a w pozostałych przebiegach był blisko (E ≈ 0,14–0,33).
+  * VNS trafiał w każdym przebiegu, średnio po 17 s. SA i VNS policzyły widmo prawie tyle samo razy, więc różnica bierze się ze sposobu szukania, a nie z szybkości.
+  * Razem algorytmy zapisały 516 grafów, ale wiele z nich to ten sam graf z inną numeracją wierzchołków. Po usunięciu duplikatów (''labelg'') zostało 7 różnych grafów.
+
+===== 10. Testy i sprawdzenie wyników =====
+
+Każdy znaleziony graf sprawdzam dokładnie, na liczbach całkowitych, a nie tylko na przybliżonym widmie. Liczę wielomian charakterystyczny i sprawdzam, czy rozkłada się na czynniki (x - λ) z całkowitym λ. Do tego sprawdzam spójność i liczbę krawędzi. Na przykład graf 5 ma wielomian (x-4)(x-2)<sup>3</sup> x<sup>10</sup> (x+2)<sup>3</sup> (x+4). Wszystkie 5 grafów z sekcji 3 przeszło to sprawdzenie, a dla porównania sprawdziłem je też narzędziami z pakietu nauty.
+
+Testy uruchamia ''make test''. Do testów wziąłem grafy (10, 20), bo tam znam pełną odpowiedź (3 grafy całkowite z ''geng''):
+
+^ Test ^ Wynik ^
+| SA i VNS, po 10 s | po 2 z 3 grafów, żadnego złego grafu |
+| AZ i AZU na (10, 20) | bez trafienia (najlepsze E = 1,50 i 0,20), żadnego złego grafu |
+| pełny przegląd dla n = 7, wszystkie k | te same grafy co ''geng'' |
+| dane testowe JSON (12 instancji) | 12/12 zgodne z oczekiwanym |
+| grafy złe (niespójny, niecałkowity, zła liczba krawędzi) | 4/4 odrzucone |
+
+Kompilacja i uruchomienie (Linux / WSL):
+
+<code bash>
+make && make test
+./bin/greedy -n 18 -k 28 --rcl 3 --restarts 100000000 --time 60
+./bin/metaheuristics -n 18 -k 28 --algo vns --time 60 --threads 8 --seed 2026001 -o wynik.g6
+</code>
+
+===== 11. Podsumowanie i literatura =====
+
+Projekt ma wszystkie części z wymagań: dane testowe w JSON, generator, pełny przegląd dla małych grafów, algorytm zachłanny i zachłanny ulosowiony oraz dwie metaheurystyki. Dla n = 18 i k = 28 znalazłem 7 różnych spójnych grafów całkowitych, a w raporcie opisałem 5 z nich. Najlepiej sprawdził się VNS, który trafiał w każdym przebiegu. Algorytmy zachłanne nie znalazły żadnego grafu całkowitego, co pokazuje, że w tym problemie trzeba móc zmieniać krawędzie wiele razy.
+
+Trzeba pamiętać, że metaheurystyki nie dają gwarancji znalezienia wszystkich grafów, więc to, że jakiegoś grafu nie znalazłem, nie znaczy, że go nie ma. Porównanie opiera się na 5 przebiegach na algorytm, więc na mocne wnioski statystyczne to trochę mało.
+
+Literatura:
+  * Harary F., Schwenk A. J., //Which graphs have integral spectra?//, Graphs and Combinatorics, Lecture Notes in Mathematics 406, Springer, 1974.
+  * Balińska K., Cvetković D., Radosavljević Z., Simić S., Stevanović D., //A survey on integral graphs//, Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat. 13, 2002.
+  * Kirkpatrick S., Gelatt C. D., Vecchi M. P., //Optimization by simulated annealing//, Science 220, 1983.
+  * Mladenović N., Hansen P., //Variable neighborhood search//, Computers & Operations Research 24, 1997.
+  * McKay B. D., Piperno A., //Practical graph isomorphism, II//, Journal of Symbolic Computation 60, 2014 (pakiet nauty).

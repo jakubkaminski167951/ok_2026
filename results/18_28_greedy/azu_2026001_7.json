@@ -1,0 +1,14 @@
+{
+  "algorytm": "AZU",
+  "n": 18,
+  "k": 28,
+  "rcl": 3,
+  "seed": 202600107,
+  "konstrukcje": 3669,
+  "ewaluacje": 5848386,
+  "czas_s": 60.0197,
+  "najlepsze_E": 0.354673,
+  "srednie_E": 1.20935,
+  "najlepszy_graph6": "Qh@DxCAO_CG?G_G_COAC?O_?a??",
+  "grafy_calkowite": []
+}
