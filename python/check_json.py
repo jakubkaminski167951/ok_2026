@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """
-Sprawdza instancje zapisane w JSON (dane testowe albo wyjscie bin/generator).
-
-Kazda instancja ma albo "graph6", albo "n" i liste "krawedzie" (pary wierzcholkow
-numerowanych od 0). Dla kazdej liczony jest dokladnie (verify_18_28.exact_check):
-spojnosc, widmo z wielomianu charakterystycznego i krotnosci z rzedow.
-Jesli instancja ma pola "oczekiwany_wynik" / "oczekiwane_widmo", wynik jest
-z nimi porownywany; kod wyjscia 1 oznacza niezgodnosc.
+Sprawdza grafy z pliku JSON (moje dane testowe albo wynik bin/generator).
+Graf jest podany jako "graph6" albo jako "n" i lista "krawedzie" (numeracja od 0).
+Licze dla niego spojnosc i widmo (funkcja exact_check z verify_18_28.py) i porownuje
+z "oczekiwany_wynik" / "oczekiwane_widmo", jesli sa. Jak cos sie nie zgadza, zwraca 1.
 
 Uzycie: python check_json.py data/instancje_testowe.json
 """

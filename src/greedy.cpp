@@ -1,18 +1,15 @@
-// Algorytm zachlanny (AZ) i zachlanny ulosowiony (AZU) dla spojnych grafow calkowitych (n, k).
+// Algorytm zachlanny (AZ) i zachlanny ulosowiony (AZU).
 //
-// Konstrukcja grafu w dwoch fazach (w obu ocena to F(G) z metaheurystyk, czyli guide_score):
-//   faza 1 (drzewo): wierzcholki dokladamy po kolei; nowy wierzcholek v laczymy z jednym
-//                    z juz dodanych wierzcholkow u, wybierajac u o najmniejszym F,
-//   faza 2 (cykle):  dokladamy k-(n-1) krawedzi; za kazdym razem wybieramy krawedz,
-//                    po ktorej dodaniu F jest najmniejsze.
-// Graf jest spojny juz po fazie 1, wiec kazdy wynik jest spojnym grafem (n, k).
-// Wierzcholki jeszcze nie dodane sa izolowane i wnosza do widma same zera,
-// ktore nie zmieniaja wartosci F.
+// Buduje graf w dwoch krokach, oceniam tak samo jak w SA/VNS (funkcja F):
+//  1) drzewo - dokladam wierzcholki po kolei i kazdy nowy lacze z tym wierzcholkiem,
+//     przy ktorym F wychodzi najmniejsze,
+//  2) reszta krawedzi - dokladam k-(n-1) krawedzi, zawsze te z najmniejszym F.
+// Po kroku 1 graf juz jest spojny, wiec na koncu zawsze mam spojny graf (n, k).
+// Wierzcholki, ktorych jeszcze nie dodalem, daja w widmie same zera, wiec nie psuja F.
 //
-// AZ  (--rcl 1): kolejnosc wierzcholkow 0..n-1 i zawsze najlepszy kandydat
-//                (remisy -> najmniejszy indeks), wynik jest deterministyczny.
-// AZU (--rcl r): losowa kolejnosc wierzcholkow i wybor jednostajny sposrod r najlepszych
-//                kandydatow (lista RCL), powtarzane wiele razy (--restarts / --time).
+// AZ  (--rcl 1): wierzcholki po kolei 0..n-1, zawsze najlepsza krawedz, wynik zawsze ten sam.
+// AZU (--rcl r): losowa kolejnosc wierzcholkow, krawedz losuje z r najlepszych (lista RCL),
+//                powtarzam to wiele razy (--restarts albo --time).
 #include "graph_bit.hpp"
 #include "spectrum.hpp"
 
@@ -29,7 +26,7 @@
 #include <string>
 #include <vector>
 
-// graph6 moze zawierac znak '\\', ktory w JSON trzeba poprzedzic ukosnikiem
+// w graph6 moze trafic sie backslash, a w JSON trzeba przed nim dac drugi
 static std::string json_escape(const std::string& s) {
     std::string r;
     for (char c : s) {
@@ -50,7 +47,7 @@ struct Cand {
     double f;
 };
 
-// Wybiera krawedz z listy kandydatow: rcl == 1 -> najlepsza, inaczej losowa z r najlepszych.
+// wybor krawedzi: przy rcl = 1 najlepsza, w innym przypadku losowa z r najlepszych
 static Cand pick(std::vector<Cand>& c, int rcl, std::mt19937_64& rng) {
     std::stable_sort(c.begin(), c.end(), [](const Cand& a, const Cand& b) { return a.f < b.f; });
     int r = std::min<int>(rcl, static_cast<int>(c.size()));
@@ -59,7 +56,7 @@ static Cand pick(std::vector<Cand>& c, int rcl, std::mt19937_64& rng) {
     return c[d(rng)];
 }
 
-// Jedna konstrukcja zachlanna. Zwraca graf (n, k) i jego widmo.
+// jedna konstrukcja zachlanna, zwraca gotowy graf (n, k)
 static GraphBit build_greedy(int n, int k, int rcl, std::mt19937_64& rng, long long& evals) {
     GraphBit G;
     G.init(n, k);
@@ -68,7 +65,7 @@ static GraphBit build_greedy(int n, int k, int rcl, std::mt19937_64& rng, long l
     if (rcl > 1) std::shuffle(order.begin(), order.end(), rng);
 
     std::vector<Cand> cand;
-    // faza 1: drzewo rozpinajace
+    // krok 1: drzewo
     for (int i = 1; i < n; ++i) {
         int v = order[i];
         cand.clear();
@@ -83,7 +80,7 @@ static GraphBit build_greedy(int n, int k, int rcl, std::mt19937_64& rng, long l
         Cand c = pick(cand, rcl, rng);
         G.add_edge(c.u, c.v);
     }
-    // faza 2: brakujace krawedzie
+    // krok 2: reszta krawedzi
     for (int t = n - 1; t < k; ++t) {
         cand.clear();
         for (int u = 0; u < n; ++u) {
@@ -142,14 +139,14 @@ int main(int argc, char** argv) {
         std::cerr << "Niepoprawne parametry\n";
         return 1;
     }
-    if (rcl == 1) restarts = 1;  // AZ jest deterministyczny, powtarzanie nic nie zmienia
+    if (rcl == 1) restarts = 1;  // AZ i tak wyjdzie zawsze taki sam
 
     std::mt19937_64 rng(seed);
     auto t0 = std::chrono::steady_clock::now();
     long long evals = 0;
     double best_E = 1e18, sum_E = 0.0, first_hit = -1.0;
     std::string best_g6;
-    std::set<std::string> found;  // grafy calkowite (graph6, bez kanonizacji)
+    std::set<std::string> found;  // znalezione grafy calkowite (graph6)
     std::vector<int> int_evals;
     int done = 0;
 

@@ -1,12 +1,9 @@
-// Pelny przeglad: wszystkie grafy proste z n wierzcholkami i k krawedziami (n <= 9).
-// Kolejne k-elementowe podzbiory zbioru C(n,2) mozliwych krawedzi generujemy
-// leksykograficznie; dla kazdego sprawdzamy spojnosc, liczymy widmo i kandydatow
-// z E(G) < 1e-5 weryfikujemy dokladnie (Bareiss, verify_exact_integral).
-// Wynik: wszystkie ETYKIETOWANE spojne grafy calkowite (n, k) w graph6.
-// Klasy izomorfizmu liczymy pozniej przez labelg (scripts/test_brute.sh).
-//
-// Liczba przegladanych grafow to C(n(n-1)/2, k), wiec dla n = 18, k = 28 jest to
-// C(153, 28) ~ 3,5 * 10^30 - pelny przeglad jest tam niewykonalny.
+// Pelny przeglad - sprawdzam po kolei wszystkie grafy (n, k), tylko dla malych n (do 9).
+// Ide po wszystkich wyborach k krawedzi z n(n-1)/2 mozliwych (kolejnosc leksykograficzna),
+// dla kazdego grafu sprawdzam spojnosc i licze widmo, a jak wyjdzie prawie calkowite
+// to sprawdzam jeszcze dokladnie (verify_exact_integral).
+// Wypisuje grafy etykietowane, izomorficzne usuwam potem labelg z nauty.
+// Dla (18, 28) to by bylo C(153, 28) ~ 3,5 * 10^30 grafow, wiec tam sie nie da.
 #include "graph_bit.hpp"
 #include "spectrum.hpp"
 
@@ -64,7 +61,7 @@ int main(int argc, char** argv) {
                 out << G.to_graph6() << "\n";
             }
         }
-        // nastepny podzbior leksykograficznie
+        // kolejny zestaw krawedzi
         int i = k - 1;
         while (i >= 0 && idx[i] == m - k + i) --i;
         if (i < 0) break;

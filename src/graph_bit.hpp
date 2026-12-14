@@ -164,7 +164,7 @@ inline GraphBit generate_random_connected(int n, int k, std::mt19937_64& rng) {
     G.init(n, k);
 
     if (n >= 2) {
-        // Losowe drzewo rozpinajace przez losowy kod Prufera (jednostajny rozklad po wszystkich n^(n-2) drzewach)
+        // losowe drzewo z losowego kodu Prufera (kazde drzewo tak samo prawdopodobne)
         if (n == 2) {
             G.add_edge(0, 1);
         } else {
@@ -196,7 +196,7 @@ inline GraphBit generate_random_connected(int n, int k, std::mt19937_64& rng) {
         }
     }
 
-    // Zbieramy brakujace krawedzie i dolosowujemy brakujace k - (n - 1)
+    // dolosowuje pozostale k - (n - 1) krawedzi
     std::vector<std::pair<int, int>> avail;
     avail.reserve(n * (n - 1) / 2 - (n - 1));
     for (int i = 0; i < n; ++i) {
@@ -230,7 +230,7 @@ inline GraphBit generate_random_near_regular(int n, int k, std::mt19937_64& rng)
     }
     std::shuffle(target_deg.begin(), target_deg.end(), rng);
 
-    // Havel-Hakimi z losowym mieszaniem dla uzyskania spojnego grafu niemal regularnego
+    // graf prawie regularny z algorytmu Havla-Hakimiego
     std::vector<std::pair<int, int>> nodes(n);
     for (int i = 0; i < n; ++i) nodes[i] = {target_deg[i], i};
 
@@ -262,7 +262,7 @@ inline GraphBit generate_random_near_regular(int n, int k, std::mt19937_64& rng)
     }
 
     G.rebuild_edge_lists();
-    // Mieszanie 2-switchami zachowujacymi stopnie i spojnosc
+    // troche go mieszam 2-switchami, zeby nie byl zawsze taki sam
     if (G.edges.size() >= 2) {
         std::uniform_int_distribution<int> dist_e(0, static_cast<int>(G.edges.size()) - 1);
         for (int step = 0; step < 300; ++step) {

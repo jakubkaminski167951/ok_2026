@@ -1,7 +1,7 @@
-// Generator danych testowych: losowe spojne grafy proste (n, k).
-// Graf = losowe drzewo rozpinajace (kod Prufera) + brakujace krawedzie losowane
-// jednostajnie (generate_random_connected z graph_bit.hpp).
-// Wyjscie: JSON (domyslnie) albo graph6, na stdout lub do pliku -o.
+// Generator losowych spojnych grafow (n, k) do testow.
+// Najpierw losowe drzewo (kod Prufera), potem dolosowuje reszte krawedzi
+// (funkcja generate_random_connected w graph_bit.hpp).
+// Zapisuje do JSON albo graph6, na ekran albo do pliku (-o).
 #include "graph_bit.hpp"
 
 #include <cstdlib>
@@ -11,7 +11,7 @@
 #include <sstream>
 #include <string>
 
-// graph6 moze zawierac znak '\\', ktory w JSON trzeba poprzedzic ukosnikiem
+// w graph6 moze trafic sie backslash, a w JSON trzeba przed nim dac drugi
 static std::string json_escape(const std::string& s) {
     std::string r;
     for (char c : s) {

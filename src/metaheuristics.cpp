@@ -29,23 +29,23 @@ struct Config {
     uint64_t seed = 20261129ULL;
     std::string output_path = "";
     std::string log_csv_path = "";
-    std::string summary_csv_path = "";  // dopisywany wiersz z podsumowaniem przebiegu
+    std::string summary_csv_path = "";  // tu dopisuje jeden wiersz z podsumowaniem
     bool quiet = false;
 
-    // Parametry algorytmow
+    // parametry SA i VNS
     double sa_t0 = 0.18;
     double sa_t_min = 0.0002;
     double sa_alpha = 0.99985;
     int sa_reheat_limit = 60000;
 
-    int descent_samples = 96;   // liczba losowych ruchow ocenianych w kroku przeszukiwania lokalnego
+    int descent_samples = 96;   // ile losowych ruchow sprawdzam w jednym kroku
 
-    int vns_kmax = 8;           // liczba struktur sasiedztwa N_1..N_kmax (N_k = k losowych ruchow)
-    int vns_max_cycles = 6;     // pelne cykle k=1..kmax bez poprawy -> restart
-    int vns_descent_noimp = 10; // tolerancja stagnacji w przeszukiwaniu lokalnym
+    int vns_kmax = 8;           // najwieksze k w VNS (N_k = k losowych ruchow)
+    int vns_max_cycles = 6;     // tyle cykli bez poprawy i restart
+    int vns_descent_noimp = 10; // tyle krokow bez poprawy i koniec przeszukiwania lokalnego
 };
 
-// Funkcja prowadzaca F(G) = E(G) + 0.15 * sum sqrt(|lambda_i - round(lambda_i)|)
+// F(G) = E(G) + 0.15 * suma sqrt(|lambda_i - round(lambda_i)|), to minimalizuje
 inline double guide_score(const SpectrumResult& sp) {
     double l05 = 0.0;
     for (int i = 0; i < sp.n; ++i) {
@@ -142,14 +142,14 @@ struct SharedState {
 
 struct Move {
     bool is_2switch = false;
-    int u1 = -1, v1 = -1; // usuwana krawedz 1 (lub jedyna w 1-move)
-    int u2 = -1, v2 = -1; // usuwana krawedz 2 (tylko 2-switch)
-    int a1 = -1, b1 = -1; // dodawana krawedz 1
-    int a2 = -1, b2 = -1; // dodawana krawedz 2 (tylko 2-switch)
+    int u1 = -1, v1 = -1; // usuwana krawedz (w 1-move jedyna)
+    int u2 = -1, v2 = -1; // druga usuwana (tylko 2-switch)
+    int a1 = -1, b1 = -1; // dodawana krawedz
+    int a2 = -1, b2 = -1; // druga dodawana (tylko 2-switch)
 };
 
 inline bool sample_valid_move(const GraphBit& G, std::mt19937_64& rng, Move& mv) {
-    // 2-switch w ok. 20% losowan (zachowuje stopnie), w pozostalych 1-move
+    // co piaty ruch to 2-switch (nie zmienia stopni), reszta to 1-move
     bool try_2switch = (rng() % 5 == 0);
     if (try_2switch && G.edges.size() >= 2) {
         std::uniform_int_distribution<int> dist_e(0, static_cast<int>(G.edges.size()) - 1);
@@ -209,7 +209,7 @@ inline void undo_move_raw(GraphBit& G, const Move& mv) {
     }
 }
 
-// Graf startowy: losowe drzewo + losowe krawedzie albo graf prawie regularny (co drugi restart)
+// graf startowy: na zmiane losowy (drzewo + krawedzie) albo prawie regularny
 inline GraphBit make_initial_graph(const Config& cfg, int tid, int restart_idx, std::mt19937_64& rng) {
     if ((2 * cfg.k) % cfg.n == 0 || (tid + restart_idx) % 2 != 0) {
         return generate_random_near_regular(cfg.n, cfg.k, rng);
@@ -217,9 +217,8 @@ inline GraphBit make_initial_graph(const Config& cfg, int tid, int restart_idx, 
     return generate_random_connected(cfg.n, cfg.k, rng);
 }
 
-// ============================================================================
-// Dokladne przeszukiwanie calego sasiedztwa 1-move (dla lokalnych optimow E < 2.2)
-// ============================================================================
+// Sprawdzam wszystkie mozliwe ruchy 1-move i biore najlepszy, i tak w kolko az nie ma poprawy.
+// Drogie (28 * 125 grafow na runde), wiec odpalam to tylko jak E jest juz male.
 inline SpectrumResult full_steepest_polish(GraphBit& G, SpectrumResult cur_spec, const Config& cfg,
                                            SharedState& state, const std::string& tag) {
     double cur_g = guide_score(cur_spec);
@@ -268,9 +267,7 @@ inline SpectrumResult full_steepest_polish(GraphBit& G, SpectrumResult cur_spec,
     return cur_spec;
 }
 
-// ============================================================================
-// 1. SYMULOWANE WYZARZANIE (SA - Simulated Annealing z odgrzewaniem)
-// ============================================================================
+// ---------------- SA (symulowane wyzarzanie) ----------------
 void run_sa_worker(int tid, const Config& cfg, SharedState& state) {
     std::mt19937_64 rng(cfg.seed + static_cast<uint64_t>(tid) * 1000003ULL + 2029ULL);
     std::uniform_real_distribution<double> u01(0.0, 1.0);
@@ -336,7 +333,7 @@ void run_sa_worker(int tid, const Config& cfg, SharedState& state) {
 
             T *= cfg.sa_alpha;
             if (T < cfg.sa_t_min) {
-                // Dokladne dopracowanie lokalnego optimum przed odgrzaniem/restartem
+                // zanim podgrzeje, jeszcze dopracowuje najlepszy graf
                 SpectrumResult pol = full_steepest_polish(best_local, evaluate_spectrum(best_local), cfg, state, "SA");
                 if (pol.l1_energy < best_local_e - 1e-12) {
                     best_local_e = pol.l1_energy;
@@ -358,9 +355,8 @@ void run_sa_worker(int tid, const Config& cfg, SharedState& state) {
     }
 }
 
-// ============================================================================
-// Przeszukiwanie lokalne (uzywane przez VNS): najlepszy z probki ruchow, az do stagnacji
-// ============================================================================
+// Przeszukiwanie lokalne do VNS: losuje kilkadziesiat ruchow, biore najlepszy,
+// konczy sie jak przez pare krokow nic sie nie poprawia.
 inline SpectrumResult local_descent(GraphBit& G, SpectrumResult cur_spec, const Config& cfg,
                                     SharedState& state, const std::string& tag,
                                     std::mt19937_64& rng, int max_no_imp) {
@@ -411,13 +407,10 @@ inline SpectrumResult local_descent(GraphBit& G, SpectrumResult cur_spec, const 
     return cur_spec;
 }
 
-// ============================================================================
-// 2. PRZESZUKIWANIE ZE ZMIENNYM SASIEDZTWEM (VNS - Basic Variable Neighborhood Search)
-// ============================================================================
-// Struktury sasiedztwa: N_k(G) = grafy osiagalne z G przez k losowych ruchow
-// (1-move lub 2-switch) z zachowaniem spojnosci, k = 1..vns_kmax.
-// Schemat: wstrzas w N_k -> przeszukiwanie lokalne -> jesli poprawa, to
-// przejscie do nowego rozwiazania i k = 1, w przeciwnym razie k = k + 1.
+// ---------------- VNS ----------------
+// N_k(G) to grafy, do ktorych dojde z G robiac k losowych ruchow (graf zostaje spojny).
+// Robie wstrzas w N_k, potem przeszukiwanie lokalne. Jak jest lepiej, to biore nowy
+// graf i wracam do k = 1, a jak nie, to zwiekszam k.
 inline void shake_graph(GraphBit& G, int strength, std::mt19937_64& rng) {
     int done = 0;
     int guard = 0;
@@ -454,13 +447,13 @@ void run_vns_worker(int tid, const Config& cfg, SharedState& state) {
             int kk = 1;
             while (kk <= cfg.vns_kmax && !state.stop_flag.load(std::memory_order_relaxed)) {
                 GraphBit cand = best_G;
-                shake_graph(cand, kk, rng);                       // wstrzas w N_kk
+                shake_graph(cand, kk, rng);                       // wstrzas
                 SpectrumResult sp = evaluate_spectrum(cand);
                 state.total_evals.fetch_add(1, std::memory_order_relaxed);
                 state.report_candidate(cand, sp, "VNS", cfg);
                 sp = local_descent(cand, sp, cfg, state, "VNS", rng, cfg.vns_descent_noimp);
                 double g = guide_score(sp);
-                if (g < best_g - 1e-12) {                             // poprawa -> ruch i powrot do N_1
+                if (g < best_g - 1e-12) {                             // lepiej, wracam do k = 1
                     best_G = cand;
                     best_spec = sp;
                     best_g = g;
@@ -468,7 +461,7 @@ void run_vns_worker(int tid, const Config& cfg, SharedState& state) {
                     improved_in_cycle = true;
                     state.total_accepted.fetch_add(1, std::memory_order_relaxed);
                 } else {
-                    ++kk;                                             // brak poprawy -> wieksze sasiedztwo
+                    ++kk;                                             // gorzej, wieksze k
                 }
             }
             cycles_no_imp = improved_in_cycle ? 0 : cycles_no_imp + 1;
@@ -507,7 +500,7 @@ static void run_single_algo(const Config& cfg) {
         });
     }
 
-    // Watek monitorujacy limit czasu i logujacy postep
+    // glowny watek pilnuje czasu i co jakis czas wypisuje postep
     auto deadline = state.start_time + std::chrono::duration<double>(cfg.time_limit_sec);
     int tick = 0;
     while (std::chrono::steady_clock::now() < deadline) {

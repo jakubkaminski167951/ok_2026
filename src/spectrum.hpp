@@ -10,14 +10,14 @@
 #include <vector>
 
 struct SpectrumResult {
-    double l1_energy = 0.0;   // sum |lambda_i - round(lambda_i)|
-    double l2_energy = 0.0;   // sum (lambda_i - round(lambda_i))^2
+    double l1_energy = 0.0;   // E(G) = suma |lambda_i - round(lambda_i)|
+    double l2_energy = 0.0;   // to samo, ale kwadraty
     std::array<double, 32> evals{};
     int n = 0;
 };
 
-// Szybkie wyznaczanie wszystkich wartosci wlasnych macierzy symetrycznej n x n
-// (Householder tridiagonalization + implicit QL shift, bez alokacji na stercie).
+// Wartosci wlasne macierzy sasiedztwa: Householder + QL (wzorowane na Numerical Recipes).
+// Tablice sa na stosie, bo ta funkcja jest wolana miliony razy.
 inline void symmetric_eigenvalues(const GraphBit& G, std::array<double, 32>& out_evals) {
     const int n = G.n;
     double a[32][32];
@@ -31,7 +31,7 @@ inline void symmetric_eigenvalues(const GraphBit& G, std::array<double, 32>& out
         }
     }
 
-    // 1. Redukcja Householdera do postaci trojprzekatniowej (bez akumulacji wektorow wlasnych)
+    // najpierw Householder - sprowadzam macierz do trojprzekatniowej
     for (int i = n - 1; i > 0; --i) {
         int l = i - 1;
         double h = 0.0;
@@ -84,7 +84,7 @@ inline void symmetric_eigenvalues(const GraphBit& G, std::array<double, 32>& out
         d[i] = a[i][i];
     }
 
-    // 2. Niejawny algorytm QL na macierzy trojprzekatniowej
+    // potem QL na macierzy trojprzekatniowej
     for (int i = 1; i < n; ++i) {
         e[i - 1] = e[i];
     }
@@ -168,8 +168,8 @@ inline SpectrumResult evaluate_spectrum(const GraphBit& G) {
     return res;
 }
 
-// Dokladna eliminacja Bareissa nad Q w arytmetyce __int128 do wyznaczenia rzedu (A - lambda * I).
-// Bezpieczna bez przepelnien dla n <= 25 (ograniczenie Hadamarda < 10^25 << 1.7*10^38).
+// Rzad macierzy A - lambda*I liczony dokladnie (eliminacja Bareissa na __int128).
+// Do n = 25 liczby nie wyjda poza zakres __int128.
 inline int exact_rank_shifted(const GraphBit& G, int lambda) {
     const int n = G.n;
     __int128 M[32][32];
@@ -235,7 +235,7 @@ inline bool verify_exact_integral(const GraphBit& G, const SpectrumResult& spec,
         mults[r]++;
     }
 
-    // Podstawowe niezmienniki spektralne: Tr(A) = 0 oraz Tr(A^2) = 2k
+    // suma wartosci wlasnych musi byc 0, a suma kwadratow 2k
     if (trace_sum != 0) return false;
     if (sq_sum != 2LL * G.count_edges()) return false;
 
@@ -250,6 +250,6 @@ inline bool verify_exact_integral(const GraphBit& G, const SpectrumResult& spec,
         return total_nullity == n;
     }
 
-    // Dla n > 25 ostrzejszy prog numeryczny
+    // dla wiekszych n tylko ostrzejszy prog (u mnie nie uzywane)
     return spec.l1_energy < 1e-9;
 }

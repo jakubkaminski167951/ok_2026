@@ -1,26 +1,17 @@
 #!/usr/bin/env python3
 """
-Weryfikacja i deduplikacja grafow znalezionych przez metaheurystyki (n=18, k=28).
+Sprawdzenie grafow znalezionych przez SA i VNS (n=18, k=28) i usuniecie powtorek.
 
-Wejscie:
-  --raw    plik .g6 ze wszystkimi kandydatami (polaczone wyjscia SA i VNS),
-  --canon  ten sam plik po przejsciu przez `labelg -q` (postacie kanoniczne nauty,
-           kolejnosc wierszy taka sama jak w --raw).
+--raw    wszystkie znalezione grafy (.g6),
+--canon  ten sam plik po labelg -q (postac kanoniczna, wiersze w tej samej kolejnosci).
 
-Dla kazdej klasy izomorfizmu (ta sama postac kanoniczna) sprawdzane jest dokladnie:
-  * liczba wierzcholkow i krawedzi, brak petli (graph6 nie pozwala na petle),
-  * spojnosc (BFS),
-  * calkowitosc widma - dwa niezalezne certyfikaty w arytmetyce dokladnej:
-      1) wielomian charakterystyczny (algorytm Berkowitza, bez dzielen, na liczbach
-         calkowitych Pythona) jest rowny iloczynowi czynnikow liniowych (x - lambda)^m;
-         pierwiastki calkowite szukane dzieleniem Hornera po dzielnikach wyrazu wolnego,
-      2) dla kazdego lambda z widma: n - rank(A - lambda*I) = m, rzad liczony
-         eliminacja Bareissa na liczbach calkowitych Pythona (bez przepelnien),
-  * slady: sum lambda = 0, sum lambda^2 = 2k, sum lambda^3 = 6 * (liczba trojkatow).
-Dodatkowo sprawdzane jest, ze graf oryginalny i jego postac kanoniczna maja ten
-sam wielomian charakterystyczny (kontrola poprawnosci kanonizacji).
-
-Nie wymaga zadnych bibliotek zewnetrznych (tylko biblioteka standardowa Pythona).
+Dla kazdego innego grafu sprawdzam na liczbach calkowitych (bez floatow):
+ - n, k, spojnosc,
+ - wielomian charakterystyczny (algorytm Berkowitza) i czy rozklada sie na (x - lambda)^m,
+ - czy n - rzad(A - lambda*I) = m dla kazdej lambdy (eliminacja Bareissa),
+ - slady: suma lambd = 0, suma kwadratow = 2k, suma szescianow = 6 * liczba trojkatow.
+Do tego czy oryginal i postac kanoniczna maja ten sam wielomian (czyli czy labelg nic nie popsul).
+Wystarczy zwykly Python, bez dodatkowych bibliotek.
 """
 
 import argparse
@@ -116,7 +107,7 @@ def triangles(adj):
 
 
 def bareiss_rank(M):
-    """Dokladny rzad macierzy calkowitej (eliminacja Bareissa, liczby calkowite Pythona)."""
+    # rzad macierzy liczony dokladnie (Bareiss)
     M = [row[:] for row in M]
     rows, cols = len(M), len(M[0])
     rank = 0
@@ -134,7 +125,7 @@ def bareiss_rank(M):
         for r in range(rank + 1, rows):
             for cc in range(c + 1, cols):
                 num = M[r][cc] * p - M[r][c] * M[rank][cc]
-                assert num % prev == 0  # wlasnosc Bareissa: dzielenie zawsze dokladne
+                assert num % prev == 0  # w Bareissie to dzielenie zawsze wychodzi rowno
                 M[r][cc] = num // prev
             M[r][c] = 0
         prev = p
@@ -145,13 +136,13 @@ def bareiss_rank(M):
 
 
 def charpoly(adj):
-    """Wspolczynniki det(xI - A) od najwyzszej potegi (algorytm Berkowitza, bez dzielen)."""
+    # wspolczynniki det(xI - A), od najwyzszej potegi (Berkowitz)
     A = adj
     n = len(A)
-    # wektor wspolczynnikow dla macierzy 1x1: [1, -a11]
+    # dla macierzy 1x1 to [1, -a11]
     C = [1, -A[0][0]]
     for r in range(1, n):
-        # podzial macierzy wiodacej (r+1)x(r+1): [[A_r, S],[R, a]]
+        # dziele macierz (r+1)x(r+1) na [[A_r, S], [R, a]]
         R = A[r][:r]
         S = [A[i][r] for i in range(r)]
         a = A[r][r]
@@ -162,7 +153,7 @@ def charpoly(adj):
         for _ in range(r):
             col.append(-sum(R[i] * v[i] for i in range(r)))
             v = [sum(Ar[i][j] * v[j] for j in range(r)) for i in range(r)]
-        # mnozenie dolnotrojkatnej macierzy Toeplitza (r+2)x(r+1) przez C
+        # mnoze macierz Toeplitza przez C
         newC = []
         for i in range(r + 2):
             newC.append(sum(col[i - j] * C[j] for j in range(min(i, r) + 1) if i - j < len(col)))
@@ -171,7 +162,7 @@ def charpoly(adj):
 
 
 def poly_div_root(coeffs, lam):
-    """Dzielenie Hornera przez (x - lam); zwraca (iloraz, reszta)."""
+    # dzielenie przez (x - lam) schematem Hornera, zwraca iloraz i reszte
     out = [coeffs[0]]
     for c in coeffs[1:]:
         out.append(c + lam * out[-1])
@@ -179,7 +170,7 @@ def poly_div_root(coeffs, lam):
 
 
 def integer_spectrum_from_poly(coeffs):
-    """Zwraca (Counter pierwiastkow calkowitych z krotnosciami, czy rozklad pelny)."""
+    # pierwiastki calkowite z krotnosciami + czy wielomian rozlozyl sie do konca
     spec = Counter()
     p = coeffs[:]
     while len(p) > 1 and p[-1] == 0:      # pierwiastek 0
@@ -286,7 +277,7 @@ def main():
     for idx, (c, members) in enumerate(classes.items(), start=1):
         adj_c = decode_graph6(c)
         res, poly_c = exact_check(adj_c, args.n, args.k)
-        # kontrola kanonizacji: oryginal ma ten sam wielomian charakterystyczny
+        # oryginal musi miec ten sam wielomian co postac kanoniczna
         adj_r = decode_graph6(members[0])
         same_poly = charpoly(adj_r) == poly_c
         raw_ok = all(exact_check(decode_graph6(m), args.n, args.k)[0]["ok"] for m in members[:3])
